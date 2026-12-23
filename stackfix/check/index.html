@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stackfix check</title>
+<style>
+  /* Has to work in the browser of firmware 1.00 (WebKit of 2019) too. */
+  body { margin: 0; padding: 48px 24px; background: #0e1014; color: #e9ebf1; font: 20px/1.5 sans-serif; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; font-size: 40px; }
+  p { color: #a4acbf; }
+  pre { padding: 16px; border-radius: 12px; background: #1b1f28; color: #e9ebf1; font: 16px/1.5 monospace; white-space: pre-wrap; word-break: break-all; }
+  .old { color: #ffb454; }
+  .new { color: #3ecf8e; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="verdict">&hellip;</h1>
+  <p id="why"></p>
+  <pre id="stack"></pre>
+  <p>Looked at <span id="count">0</span> times. This page looks again every second, so switching the fix on or off shows here without a reload.</p>
+  <p id="agent"></p>
+</main>
+<script>
+(function () {
+  var count = 0;
+  function $(id) { return document.getElementById(id); }
+  /* The first line is the stack line of a function without a name. */
+  function anonymousLine() {
+    return (function () { return new Error("check").stack; })();
+  }
+  function look() {
+    var stack = String(anonymousLine()), first = stack.split("\n")[0], verdict = $("verdict");
+    if (/^\s*Error/.test(first) || /^\s+at /.test(first)) {
+      verdict.textContent = "Another kind of browser";
+      verdict.className = "";
+      $("why").textContent = "This is not a WebKit stack, so there is nothing to compare.";
+    } else if (first.charAt(0) === "@") {
+      verdict.textContent = "Current format";
+      verdict.className = "new";
+      $("why").textContent = "The line of a function without a name starts with \"@\", as in WebKit since February 2021.";
+    } else {
+      verdict.textContent = "Old format";
+      verdict.className = "old";
+      $("why").textContent = "The line of a function without a name has no \"@\": an engine from before February 2021, without the fix.";
+    }
+    $("stack").textContent = stack;
+    $("count").textContent = String(++count);
+  }
+  $("agent").textContent = navigator.userAgent;
+  look();
+  setInterval(look, 1000);
+})();
+</script>
+</body>
+</html>
