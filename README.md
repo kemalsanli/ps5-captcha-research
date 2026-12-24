@@ -352,10 +352,11 @@ two bytes.
 This is the part of that experiment that others will end up in too, whatever
 they want to load.
 
-The console only runs signed code. kstuff makes it accept *fake-signed*
-files: when the kernel asks the security processor "is this file fine?",
-kstuff answers in its place. We wrapped a library that way, put it in front
-of a browser process, and got this:
+The console only runs signed code. kstuff (ours is
+[kstuff-ng](https://github.com/EchoStretch/kstuff-ng)) makes it accept
+*fake-signed* files: when the kernel asks the security processor "is this file
+fine?", kstuff answers in its place. We wrapped a library that way, put it in
+front of a browser process, and got this:
 
 ```
 ERROR: verifyHeader(359) mail retval err -37
@@ -387,9 +388,9 @@ Without that report we would have searched for much longer.
 
 ### Do you have this problem?
 
-Probably not, if you just start games and apps. kstuff-lite tells the kernel
-to bring in all of an app's `eboot.bin` while it is still listening, and
-kstuff-ng does the same for `eboot2.bin`. You meet it when a payload
+Probably not, if you just start games and apps. kstuff-ng and kstuff-lite tell
+the kernel to bring in all of an app's `eboot.bin` while they are still
+listening; kstuff-ng also does it for `eboot2.bin`. You meet it when a payload
 
 - puts its own version of a system library in front of a system process, or
 - loads larger modules into a process that is running already.
@@ -480,7 +481,7 @@ call that says "bring in all of this module now". We have tried neither.
 |---|---|
 | The two bytes, and stackfix's library | on a PS5 with 4.03, as part of [blep](https://github.com/kemalsanli/blep), a package installer: 600 pages, 50 minutes, switched on and off. [The numbers](stackfix/docs/evidence.md) |
 | `stackfix.elf`, the payload around it | on a computer, and for a few minutes on 4.03: it found the browser by itself and could be switched off and on with a page open. Not over days, and not through rest mode |
-| Touching the pages | on the same console, in our own process and in the browser's |
+| Touching the pages | on the same console, with kstuff-ng, in our own process and in the browser's |
 | `kstuff/fself_touch.c` as it is here | a tidied version of the code that ran. It builds, and passed its tests on a computer. **This file has not been on a console yet.** |
 | The new engine | one evening on 4.03, a few minutes at a time |
 | Firmwares other than 4.03 | not tested |
@@ -494,7 +495,7 @@ are welcome as an issue. Also the boring ones. Above all the boring ones.
   whose change to WebKit this is.
 - [John Törnblom](https://github.com/ps5-payload-dev/sdk) for the payload SDK
   under all of it.
-- sleirsgoevy, [EchoStretch](https://github.com/EchoStretch/kstuff-lite),
+- sleirsgoevy, [EchoStretch](https://github.com/EchoStretch/kstuff-ng),
   drakmor and everybody else behind kstuff, and Maksio2019 for issue #93.
 
 Text and code: [MIT license](LICENSE). There are no files of Sony's in here.
