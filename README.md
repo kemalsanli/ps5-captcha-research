@@ -478,7 +478,7 @@ call that says "bring in all of this module now". We have tried neither.
 
 | | |
 |---|---|
-| The two bytes, and stackfix's library | on a PS5 with 4.03, as part of another payload: 600 pages, 50 minutes, switched on and off. [The numbers](stackfix/docs/evidence.md) |
+| The two bytes, and stackfix's library | on a PS5 with 4.03, as part of [blep](https://github.com/kemalsanli/blep), a package installer: 600 pages, 50 minutes, switched on and off. [The numbers](stackfix/docs/evidence.md) |
 | `stackfix.elf`, the payload around it | on a computer, and for a few minutes on 4.03: it found the browser by itself and could be switched off and on with a page open. Not over days, and not through rest mode |
 | Touching the pages | on the same console, in our own process and in the browser's |
 | `kstuff/fself_touch.c` as it is here | a tidied version of the code that ran. It builds, and passed its tests on a computer. **This file has not been on a console yet.** |

@@ -54,8 +54,8 @@ To see it work, open [`check/index.html`](check/index.html) in the console's
 browser, from any web server on your network. It says which form the browser
 writes, and notices a change by itself.
 
-blep, a package installer for jailbroken consoles, has the same as a switch
-on its web page. Use one of the two, not both.
+[blep](https://github.com/kemalsanli/blep), a package installer for jailbroken
+consoles, has the same as a switch on its web page. Use one of the two, not both.
 
 ## Which firmware
 
