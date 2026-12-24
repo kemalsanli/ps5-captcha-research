@@ -1,21 +1,29 @@
+# Linux on every push. macOS once a week or by hand: GitHub often has no macOS
+# machine free, and a job that waits for one for 15 minutes counts as failed.
 name: ci
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        cc: [cc, clang]
+        os: ${{ fromJSON(contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name) && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
+        cc: [gcc, clang]
+        exclude:
+          - { os: macos-latest, cc: gcc }     # that is clang too
     runs-on: ${{ matrix.os }}
     defaults:
       run:
         working-directory: stackfix
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: make test HOST_CC=${{ matrix.cc }} SEED=$(date +%s)
       - run: make sanitize HOST_CC=${{ matrix.cc }} ROUNDS=200
       - run: make mutants HOST_CC=${{ matrix.cc }}
@@ -26,7 +34,7 @@ jobs:
       run:
         working-directory: stackfix
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install -y clang lld llvm
       - name: ps5-payload-sdk
         run: |
@@ -34,7 +42,7 @@ jobs:
           sudo unzip -q -d /opt sdk.zip
       - run: make all examples PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
       - run: make -C ../kstuff PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: stackfix.elf
           path: stackfix/stackfix.elf
